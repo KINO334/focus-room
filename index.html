@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quest Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a little game-like
+   IDEA a handheld RPG status screen: hero stats, quest board, shop
+   PICTURE the hero band: huge level number, XP gauge, 16-week clear grid
+   COLOUR white ground, tomato red band, cobalt support, gold for XP/gold
+   TYPE Dela Gothic One + Zen Kaku Gothic New
+   LAYOUT red band on top; below quests left, timer+shop right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#17171a,#f1f1f3);--mute:light-dark(#62626b,#a3a3ad);--line:light-dark(#e4e4ea,#2b2b31);--card:light-dark(#f6f6f9,#1b1b1f);--red:light-dark(#e8412c,#c7331f);--blue:light-dark(#1f5eff,#5b8bff);--gold:#ffc300;--onred:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--red);color:var(--onred);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:26px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 40px;align-items:end}
+.brand{font:20px "Dela Gothic One",sans-serif;letter-spacing:-.01em;margin:0 0 14px;opacity:.95}
+.lvrow{display:flex;align-items:flex-end;gap:16px}
+.lv{font:clamp(64px,11vw,112px)/.9 "Dela Gothic One",sans-serif;letter-spacing:-.03em}
+.lv small{font-size:.3em;letter-spacing:0;margin-right:4px}
+.ttl{font-weight:900;font-size:19px;line-height:1.25;padding-bottom:8px}
+.ttl span{display:block;font-weight:400;font-size:14px;opacity:.85}
+.gauge{height:16px;background:rgba(0,0,0,.22);border-radius:8px;overflow:hidden;margin:16px 0 6px}
+.gauge i{display:block;height:100%;background:var(--gold);border-radius:8px;transition:width .5s}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px}
+.stats b{font:20px "Dela Gothic One",sans-serif;margin-right:3px}
+.heat h3{margin:0 0 8px;font-size:14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:3px}
+.grid i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.16)}
+.grid i.t{outline:2px solid #fff;outline-offset:-1px}
+.legend{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;opacity:.9}
+main .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;padding-block:28px 60px}
+h2{font:22px "Dela Gothic One",sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;margin-bottom:22px}
+input,select,button,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;background:var(--card);color:var(--ink)}
+button:hover{filter:brightness(.96)}
+button:active{transform:translateY(1px)}
+.pri{background:var(--blue);color:#fff}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 6px;font-weight:900;font-size:15px}
+.sec span{font-weight:400;color:var(--mute);font-size:13px}
+ul{list-style:none;margin:0;padding:0}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk{width:44px;height:44px;padding:0;border-radius:12px;border:2px solid var(--line);background:var(--bg);font:18px "Dela Gothic One",sans-serif;color:var(--mute)}
+.q.done .chk{background:var(--gold);border-color:var(--gold);color:#17171a}
+.q.done .qt{text-decoration:line-through;color:var(--mute)}
+.qt{font-weight:700;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px}
+.rk{font:13px "Dela Gothic One",sans-serif;padding:0 7px;border-radius:6px;color:#fff}
+.rS{background:var(--red)}.rA{background:var(--blue)}.rB{background:#2a9d5c}.rC{background:#8a8a94}
+.late{color:var(--red);font-weight:700}
+.x{background:none;color:var(--mute);min-height:44px;padding:0 10px;font-weight:400;font-size:13px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+aside>section{background:var(--card);border-radius:16px;padding:18px;margin-bottom:20px}
+.clock{font:clamp(48px,7vw,64px)/1 "Dela Gothic One",sans-serif;text-align:center;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.ring{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 14px}
+.ring i{display:block;height:100%;background:var(--red);width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1 1 auto}
+.chips{display:flex;gap:6px;margin-bottom:10px}
+.chips button{flex:1;min-height:36px;font-size:14px;padding:0 8px}
+.chips .on{background:var(--ink);color:var(--bg)}
+.tip{font-size:13px;color:var(--mute);margin:8px 0 0}
+.shop li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.shop li span{flex:1;font-weight:700;overflow-wrap:anywhere}
+.shop .buy{background:var(--gold);color:#17171a;white-space:nowrap}
+.shop .buy:disabled{opacity:.4;cursor:default}
+form.rw{display:grid;grid-template-columns:minmax(0,1fr) 5.5em auto;gap:6px;margin-top:10px}
+details{font-size:14px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+textarea{width:100%;min-height:90px;font-size:13px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;display:flex;gap:12px;align-items:center;z-index:5;max-width:calc(100% - 32px)}
+.toast button{min-height:32px;background:var(--gold);color:#17171a;padding:0 12px}
+.up{position:fixed;inset:0;display:grid;place-items:center;background:rgba(232,65,44,.92);color:#fff;z-index:9;text-align:center;font:clamp(44px,10vw,96px)/1 "Dela Gothic One",sans-serif}
+.up small{display:block;font:700 20px "Zen Kaku Gothic New",sans-serif;margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.up{animation:pop .5s}@keyframes pop{from{transform:scale(1.15);opacity:0}}}
+@media(max-width:820px){.hero .in,main .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}form.add #qt{grid-column:1/-1}form.add button{grid-column:1/-1}}
+</style>
+
+<header class="hero band"><div class="in">
+  <div>
+    <p class="brand">Quest Log</p>
+    <div class="lvrow"><div class="lv" id="lv"><small>Lv</small>1</div><div class="ttl" id="ttl"></div></div>
+    <div class="gauge"><i id="bar"></i></div>
+    <div class="stats"><div id="xpnext"></div><div><b id="gold">0</b>G</div><div><b id="streak">0</b>日連続</div><div><b id="today">0</b>XP 今日</div></div>
+  </div>
+  <div class="heat">
+    <h3>16週間のクリア記録</h3>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span id="from"></span><span>濃いほどXPが多い日</span><span>今日</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="in">
+  <div>
+    <h2>クエスト</h2>
+    <form class="add" id="add">
+      <input id="qt" placeholder="例：英単語50個" maxlength="80" required aria-label="クエスト名">
+      <select id="qr" aria-label="ランク"><option value="S">S 100XP</option><option value="A">A 50XP</option><option value="B" selected>B 25XP</option><option value="C">C 10XP</option></select>
+      <select id="qy" aria-label="種類"><option value="main">メイン</option><option value="daily">デイリー</option></select>
+      <input id="qd" type="date" aria-label="期限" style="display:none">
+      <button class="pri">受注</button>
+    </form>
+    <div class="sec">デイリー<span>毎日0時にリセット</span></div><ul id="daily"></ul>
+    <div class="sec">メイン<span>期限が近い順</span></div><ul id="main"></ul>
+    <div class="sec">クリア済み<span id="donec"></span></div><ul id="done"></ul>
+  </div>
+  <aside>
+    <section>
+      <h2>集中タイマー</h2>
+      <div class="chips" id="mins"><button data-m="15">15分</button><button data-m="25" class="on">25分</button><button data-m="50">50分</button></div>
+      <div class="clock" id="clock">25:00</div>
+      <div class="ring"><i id="ring"></i></div>
+      <div class="row"><button class="pri" id="go">スタート</button><button id="rst">リセット</button></div>
+      <p class="tip">走り切ると +20XP・+10G のボーナス。</p>
+    </section>
+    <section class="shop">
+      <h2>ごほうびショップ</h2>
+      <ul id="rewards"></ul>
+      <form class="rw" id="rw"><input id="rn" placeholder="ごほうび" maxlength="40" required aria-label="ごほうび名"><input id="rc" type="number" min="1" value="100" aria-label="価格G"><button>追加</button></form>
+    </section>
+    <section>
+      <details><summary>バックアップ / リセット</summary>
+        <p class="tip">データはこのブラウザ内に保存。機種変更前にコピーしておくと安心。</p>
+        <textarea id="dump" aria-label="バックアップデータ"></textarea>
+        <div class="row"><button id="cp">コピー</button><button id="ld">貼り付けて復元</button><button id="wipe">全リセット</button></div>
+      </details>
+    </section>
+  </aside>
+</div></main>
+<div id="toast" class="toast" hidden></div>
+<div id="up" class="up" hidden></div>
+
+<script>
+{
+const KEY='quest-log-v1', XP={S:100,A:50,B:25,C:10};
+const TITLES=[[1,'見習い','まずは1つクリアしよう'],[3,'駆け出し冒険者','習慣が見えてきた'],[5,'研究生','手が勝手に動く頃'],[8,'ラボの番人','研究室の主'],[12,'材料錬金術師','原子を並べる者'],[16,'半導体の賢者','バンドギャップを見通す'],[20,'グローバル・ギルドマスター','世界のラボへ']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>ymd(new Date());
+const uid=()=>Math.random().toString(36).slice(2,9);
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const seed=()=>({xp:0,gold:0,log:{},quests:[
+  {id:uid(),title:'英単語50個（TOEFL）',rank:'B',type:'daily'},
+  {id:uid(),title:'中国語 シャドーイング15分',rank:'C',type:'daily'},
+  {id:uid(),title:'材料科学の講義を復習',rank:'B',type:'daily'},
+  {id:uid(),title:'半導体の論文を1本読む',rank:'A',type:'main',due:plus(5)},
+  {id:uid(),title:'実験レポート提出',rank:'S',type:'main',due:plus(2)}],
+  rewards:[{id:uid(),name:'カフェで一杯',cost:150},{id:uid(),name:'YouTube 30分',cost:80},{id:uid(),name:'自由が丘でスイーツ',cost:400}]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.quests)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const lvOf=xp=>Math.floor((1+Math.sqrt(1+4*xp/25))/2);
+const base=L=>25*L*(L-1);
+const isDone=q=>q.type==='daily'?q.last===today():!!q.doneAt;
+
+function gain(xp,g){
+  const before=lvOf(S.xp);
+  S.xp=Math.max(0,S.xp+xp);S.gold=Math.max(0,S.gold+g);
+  const t=today();S.log[t]=Math.max(0,(S.log[t]||0)+xp);
+  const after=lvOf(S.xp);
+  if(after>before){const t2=TITLES.filter(x=>x[0]<=after).pop();const u=$('up');u.innerHTML='LEVEL UP!<br>Lv '+after+'<small>'+esc(t2[1])+'</small>';u.hidden=false;setTimeout(()=>u.hidden=true,1700)}
+}
+let tt;
+function toast(msg,undo){
+  const el=$('toast');el.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button id="undo">取り消し</button>':'');el.hidden=false;
+  if(undo)$('undo').onclick=()=>{undo();el.hidden=true;save();render()};
+  clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,4000);
+}
+function complete(q){
+  const x=XP[q.rank],g=Math.ceil(x/2),prevLast=q.last,prevAt=q.doneAt;
+  if(q.type==='daily')q.last=today();else q.doneAt=today();
+  gain(x,g);save();render();
+  toast(`クリア！ +${x}XP +${g}G`,()=>{q.last=prevLast;q.doneAt=prevAt;gain(-x,-g)});
+}
+function reopen(q){const x=XP[q.rank];if(q.type==='daily')q.last=null;else q.doneAt=null;gain(-x,-Math.ceil(x/2));save();render()}
+
+function item(q){
+  const d=isDone(q),late=q.due&&!d&&q.due<today();
+  const due=q.due?`<span class="${late?'late':''}">${late?'期限切れ ':'〆'}${esc(q.due.slice(5).replace('-','/'))}</span>`:'';
+  return `<li class="q ${d?'done':''}" data-id="${esc(q.id)}"><button class="chk" data-a="tog" aria-label="クリア">${d?'✓':esc(q.rank)}</button>
+  <div><div class="qt">${esc(q.title)}</div><div class="meta"><span class="rk r${esc(q.rank)}">${esc(q.rank)}</span><span>+${XP[q.rank]}XP</span>${due}</div></div>
+  <button class="x" data-a="del" aria-label="削除">削除</button></li>`;
+}
+function render(){
+  const L=lvOf(S.xp),need=50*L,cur=S.xp-base(L);
+  const t=TITLES.filter(x=>x[0]<=L).pop();
+  $('lv').innerHTML='<small>Lv</small>'+L;
+  $('ttl').innerHTML=esc(t[1])+'<span>'+esc(t[2])+'</span>';
+  $('bar').style.width=(cur/need*100)+'%';
+  $('xpnext').innerHTML=`<b>${cur}</b>/ ${need} XP`;
+  $('gold').textContent=S.gold;$('today').textContent=S.log[today()]||0;
+  let k=0,d=new Date();if(!S.log[today()])d.setDate(d.getDate()-1);
+  while(S.log[ymd(d)]>0){k++;d.setDate(d.getDate()-1)}
+  $('streak').textContent=k;
+  const now=new Date(),start=new Date(now);start.setDate(now.getDate()-now.getDay()-15*7);
+  const max=Math.max(50,...Object.values(S.log));let cells='';
+  for(let i=0;i<112;i++){const c=new Date(start);c.setDate(start.getDate()+i);const key=ymd(c),v=S.log[key]||0,fut=c>now;
+    const a=v?Math.round(30+70*Math.min(1,v/max)):0;
+    cells+=`<i class="${key===today()?'t':''}" title="${key} ${v}XP" style="${fut?'opacity:0':a?`background:color-mix(in srgb,var(--gold) ${a}%,transparent)`:''}"></i>`}
+  $('grid').innerHTML=cells;$('from').textContent=ymd(start).slice(5).replace('-','/')+'〜';
+  const dl=S.quests.filter(q=>q.type==='daily'),open=S.quests.filter(q=>q.type==='main'&&!q.doneAt).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+  const done=S.quests.filter(q=>q.type==='main'&&q.doneAt).sort((a,b)=>a.doneAt<b.doneAt?1:-1);
+  $('daily').innerHTML=dl.map(item).join('')||'<li class="empty">「デイリー」で受注すると毎日出てくる</li>';
+  $('main').innerHTML=open.map(item).join('')||'<li class="empty">メインクエストなし。新しい目標を受注しよう</li>';
+  $('done').innerHTML=done.slice(0,10).map(item).join('')||'<li class="empty">まだなし</li>';
+  $('donec').textContent=done.length+'件';
+  $('rewards').innerHTML=S.rewards.map(r=>`<li data-id="${esc(r.id)}"><span>${esc(r.name)}</span><button class="buy" data-a="buy" ${S.gold<r.cost?'disabled':''}>${r.cost}G</button><button class="x" data-a="rdel" aria-label="削除">×</button></li>`).join('')||'<li class="empty">ごほうびを登録しよう</li>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('[data-id]'),id=li&&li.dataset.id,a=b.dataset.a;
+  if(a==='tog'){const q=S.quests.find(x=>x.id===id);isDone(q)?reopen(q):complete(q)}
+  if(a==='del'){const i=S.quests.findIndex(x=>x.id===id),q=S.quests[i];S.quests.splice(i,1);save();render();toast('削除した',()=>S.quests.splice(i,0,q))}
+  if(a==='buy'){const r=S.rewards.find(x=>x.id===id);if(S.gold>=r.cost){S.gold-=r.cost;save();render();toast(`「${r.name}」をゲット！楽しんで`,()=>S.gold+=r.cost)}}
+  if(a==='rdel'){S.rewards=S.rewards.filter(x=>x.id!==id);save();render()}
+});
+$('qy').onchange=()=>{$('qd').style.display=$('qy').value==='main'?'':'none'};$('qy').onchange();
+$('add').onsubmit=e=>{e.preventDefault();const title=$('qt').value.trim();if(!title)return;
+  S.quests.push({id:uid(),title,rank:$('qr').value,type:$('qy').value,due:$('qy').value==='main'&&$('qd').value||undefined});
+  $('qt').value='';$('qd').value='';save();render()};
+$('rw').onsubmit=e=>{e.preventDefault();const name=$('rn').value.trim(),cost=Math.max(1,parseInt($('rc').value)||1);if(!name)return;
+  S.rewards.push({id:uid(),name,cost});$('rn').value='';save();render()};
+// timer
+let mins=25,left=1500,end=0,iv=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const draw=()=>{$('clock').textContent=fmt(left);$('ring').style.width=(100-left/(mins*60)*100)+'%';document.title=iv?fmt(left)+' · Quest Log':'Quest Log'};
+const stop=()=>{clearInterval(iv);iv=null;$('go').textContent=left<mins*60?'再開':'スタート'};
+$('go').onclick=()=>{if(iv){stop();draw();return}
+  end=Date.now()+left*1000;$('go').textContent='一時停止';
+  iv=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));
+    if(!left){stop();left=mins*60;gain(20,10);save();render();toast('集中完了！ +20XP +10G');try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();o.stop(c.currentTime+.4)}catch(e){}}
+    draw()},250)};
+$('rst').onclick=()=>{stop();left=mins*60;$('go').textContent='スタート';draw()};
+$('mins').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||iv)return;mins=+b.dataset.m;left=mins*60;
+  [...$('mins').children].forEach(x=>x.classList.toggle('on',x===b));$('go').textContent='スタート';draw()};
+// backup
+document.querySelector('details').ontoggle=()=>{$('dump').value=JSON.stringify(S)};
+$('cp').onclick=()=>{$('dump').value=JSON.stringify(S);$('dump').select();(navigator.clipboard?navigator.clipboard.writeText($('dump').value):Promise.reject()).then(()=>toast('コピーした'),()=>toast('上の文字を手動でコピーしてね'))};
+$('ld').onclick=()=>{try{const d=JSON.parse($('dump').value);if(!d.quests)throw 0;S=d;save();render();toast('復元した')}catch(e){toast('データが読めない')}};
+let armed=0;$('wipe').onclick=()=>{if(!armed){armed=1;$('wipe').textContent='本当に消す？';setTimeout(()=>{armed=0;$('wipe').textContent='全リセット'},3000);return}
+  S=seed();save();render();armed=0;$('wipe').textContent='全リセット';toast('リセットした')};
+setInterval(()=>{if(render.d!==today()){render.d=today();render()}},60000);render.d=today();
+render();draw();
+}
+</script>
+
+</html>
