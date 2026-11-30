@@ -1,0 +1,28 @@
+name: morning-quest
+on:
+  schedule:
+    - cron: "47 21 * * *" # 毎朝 6:47 (JST) ごろ。GitHub の混雑で数分〜数十分遅れることがある
+  workflow_dispatch: # Actions タブの「Run workflow」で今すぐテスト送信
+permissions:
+  contents: read
+  actions: write
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-package-lock web-push@3.6.7
+      - run: node scripts/push.mjs
+        env:
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+      # 公開リポジトリは60日間更新がないとスケジュールが止まるので、毎回有効化し直しておく（失敗しても通知には影響なし）
+      - name: keep schedule alive
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/morning.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
