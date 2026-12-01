@@ -696,7 +696,9 @@ function refreshPrev(){let p=null;try{p=JSON.parse(localStorage.getItem(PREV))}c
   if(p&&p.data){const d=new Date(p.at);b.textContent=`1つ前に戻す（${d.getMonth()+1}/${d.getDate()} ${p.why||''}）`}}
 $('ld').onclick=()=>importText($('dump').value);
 $('impF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)f.text().then(importText)};
+let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>DL=d,()=>{})}catch(e){}
 $('exp').onclick=async()=>{const txt=JSON.stringify(S),name=`quest-log-${today()}.json`;
+  if(DL){try{await DL.save({filename:name,data:txt});toast('保存した')}catch(e){if(!e||e.code!=='declined')toast('保存できなかった。「文字でコピー」を使って')}return}
   try{const file=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('保存した（保存されないときは「文字でコピー」を使って）')}catch(e){toast('この画面では保存できない。「文字でコピー」を使って')}};
 $('undoRestore').onclick=()=>{let p=null;try{p=JSON.parse(localStorage.getItem(PREV))}catch(e){}if(!p||!p.data||validate(p.data))return toast('戻せるデータがない');
