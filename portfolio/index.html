@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masayoshi Setsu portfolio</title>
-<meta name="claude:search" content="A bilingual Japanese and English personal portfolio site for an engineering student in materials science, semiconductors and AI. Visitors read an introduction, focus areas, projects, learning record and a roadmap, and switch the language. It looks like a clean monograph with a drawn silicon wafer whose dies turn from atom lattices into circuits and neural networks.">
+<meta name="claude:search" content="A trilingual Japanese, English and Chinese personal portfolio site for an engineering student in materials science, semiconductors and AI. Visitors read an introduction, focus areas, projects, learning record and a roadmap, and switch the language. It looks like a clean monograph with a drawn silicon wafer whose dies turn from atom lattices into circuits and neural networks.">
 <meta name="description" content="Masayoshi Setsu — materials science, semiconductors and AI. Tokyo University of Science.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 /* VOICE  personal site for admissions and recruiters: calm, exact, confident
    IDEA   a semiconductor wafer map and cleanroom monograph: from atoms to intelligence
@@ -20,6 +20,8 @@
 :root[data-theme=dark]{color-scheme:dark}
 :root[data-lang=ja] body [lang]:not([lang=ja]){display:none}
 :root[data-lang=en] body [lang]:not([lang=en]){display:none}
+:root[data-lang=zh] body [lang]:not([lang=zh]){display:none}
+:root[data-lang=zh] body{font-family:"Hanken Grotesk","Noto Sans SC",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hanken Grotesk","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
@@ -112,16 +114,17 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
   <div class="bar">
     <a class="logo" href="#top">MS<b>.</b></a>
     <nav aria-label="Sections">
-      <a href="#about"><span lang="ja">自己紹介</span><span lang="en">About</span></a>
-      <a href="#focus"><span lang="ja">専門分野</span><span lang="en">Focus</span></a>
-      <a href="#projects"><span lang="ja">プロジェクト</span><span lang="en">Projects</span></a>
-      <a href="#learning"><span lang="ja">学習・資格</span><span lang="en">Learning</span></a>
-      <a href="#journey"><span lang="ja">ロードマップ</span><span lang="en">Journey</span></a>
-      <a href="#contact"><span lang="ja">連絡先</span><span lang="en">Contact</span></a>
+      <a href="#about"><span lang="ja">自己紹介</span><span lang="en">About</span><span lang="zh">关于我</span></a>
+      <a href="#focus"><span lang="ja">専門分野</span><span lang="en">Focus</span><span lang="zh">专业领域</span></a>
+      <a href="#projects"><span lang="ja">プロジェクト</span><span lang="en">Projects</span><span lang="zh">项目</span></a>
+      <a href="#learning"><span lang="ja">学習・資格</span><span lang="en">Learning</span><span lang="zh">学习</span></a>
+      <a href="#journey"><span lang="ja">ロードマップ</span><span lang="en">Journey</span><span lang="zh">路线图</span></a>
+      <a href="#contact"><span lang="ja">連絡先</span><span lang="en">Contact</span><span lang="zh">联系</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button id="l-ja" data-l="ja" aria-pressed="true">JP</button>
       <button id="l-en" data-l="en" aria-pressed="false">EN</button>
+      <button id="l-zh" data-l="zh" aria-pressed="false">中文</button>
     </div>
   </div>
 </header>
@@ -130,17 +133,17 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 <section class="band hero">
   <div class="wrap">
     <div class="hero-top">
-      <h1>Masayoshi<br>Setsu.<span class="kanji">薛 正義 — 東京理科大学 先進工学部 マテリアル創成工学科</span></h1>
+      <h1>Masayoshi<br>Setsu.<span class="kanji"><span lang="ja">薛 正義 — 東京理科大学 先進工学部 マテリアル創成工学科</span><span lang="en">薛 正義 — 東京理科大学 先進工学部 マテリアル創成工学科</span><span lang="zh">薛 正义 — 东京理科大学 先进工学部 材料创成工学科</span></span></h1>
       <div>
         <p class="tag"><mark>From Atoms to Intelligence.</mark></p>
-        <p class="lead"><span lang="ja">材料科学・半導体・AI の交差点で、次世代のテクノロジーをつくるエンジニアを目指しています。</span><span lang="en">Exploring the intersection of materials science, semiconductor technology and artificial intelligence.</span></p>
+        <p class="lead"><span lang="ja">材料科学・半導体・AI の交差点で、次世代のテクノロジーをつくるエンジニアを目指しています。</span><span lang="en">Exploring the intersection of materials science, semiconductor technology and artificial intelligence.</span><span lang="zh">在材料科学、半导体与人工智能的交汇处，探索下一代技术。</span></p>
       </div>
     </div>
     <div class="fig" aria-label="A silicon wafer whose dies change from atomic lattices to circuits to neural networks"><svg id="wafer" role="img"></svg></div>
     <div class="stages">
-      <div><strong>Atoms</strong><span lang="ja">材料・結晶構造</span><span lang="en">Materials and crystals</span></div>
-      <div><strong>Devices</strong><span lang="ja">半導体・回路</span><span lang="en">Semiconductors and circuits</span></div>
-      <div><strong>Intelligence</strong><span lang="ja">AI・ソフトウェア</span><span lang="en">AI and software</span></div>
+      <div><strong>Atoms</strong><span lang="ja">材料・結晶構造</span><span lang="en">Materials and crystals</span><span lang="zh">材料与晶体</span></div>
+      <div><strong>Devices</strong><span lang="ja">半導体・回路</span><span lang="en">Semiconductors and circuits</span><span lang="zh">半导体与电路</span></div>
+      <div><strong>Intelligence</strong><span lang="ja">AI・ソフトウェア</span><span lang="en">AI and software</span><span lang="zh">人工智能与软件</span></div>
     </div>
   </div>
 </section>
@@ -148,13 +151,13 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 <section class="band" id="about">
   <div class="wrap split">
     <div>
-      <h2><span lang="ja">未来を待たず、自分の手でつくる。</span><span lang="en">Not waiting for the future. Building it.</span></h2>
+      <h2><span lang="ja">未来を待たず、自分の手でつくる。</span><span lang="en">Not waiting for the future. Building it.</span><span lang="zh">不等待未来，亲手创造未来。</span></h2>
       <dl class="facts">
-        <div><dt><span lang="ja">所属</span><span lang="en">School</span></dt><dd><span lang="ja">東京理科大学 先進工学部<br>マテリアル創成工学科 1年</span><span lang="en">Tokyo University of Science<br>Materials Science and Technology, Year 1</span></dd></div>
-        <div><dt><span lang="ja">拠点</span><span lang="en">Based in</span></dt><dd>Tokyo, Japan</dd></div>
-        <div><dt><span lang="ja">関心</span><span lang="en">Interests</span></dt><dd><span lang="ja">材料科学・半導体・AI・事業開発</span><span lang="en">Materials, semiconductors, AI, ventures</span></dd></div>
-        <div><dt><span lang="ja">言語</span><span lang="en">Languages</span></dt><dd><span lang="ja">日本語・英語・中国語（学習中）</span><span lang="en">Japanese, English, Chinese (learning)</span></dd></div>
-        <div><dt><span lang="ja">目標</span><span lang="en">Aiming for</span></dt><dd><span lang="ja">海外大学院・グローバルエンジニア・起業</span><span lang="en">Graduate study abroad, global engineering, a tech venture</span></dd></div>
+        <div><dt><span lang="ja">所属</span><span lang="en">School</span><span lang="zh">学校</span></dt><dd><span lang="ja">東京理科大学 先進工学部<br>マテリアル創成工学科 1年</span><span lang="en">Tokyo University of Science<br>Materials Science and Technology, Year 1</span><span lang="zh">东京理科大学 先进工学部<br>材料创成工学科 一年级</span></dd></div>
+        <div><dt><span lang="ja">拠点</span><span lang="en">Based in</span><span lang="zh">所在地</span></dt><dd>Tokyo, Japan</dd></div>
+        <div><dt><span lang="ja">関心</span><span lang="en">Interests</span><span lang="zh">兴趣</span></dt><dd><span lang="ja">材料科学・半導体・AI・事業開発</span><span lang="en">Materials, semiconductors, AI, ventures</span><span lang="zh">材料科学、半导体、人工智能、创业</span></dd></div>
+        <div><dt><span lang="ja">言語</span><span lang="en">Languages</span><span lang="zh">语言</span></dt><dd><span lang="ja">日本語・英語・中国語（学習中）</span><span lang="en">Japanese, English, Chinese (learning)</span><span lang="zh">日语、英语、中文（学习中）</span></dd></div>
+        <div><dt><span lang="ja">目標</span><span lang="en">Aiming for</span><span lang="zh">目标</span></dt><dd><span lang="ja">海外大学院・グローバルエンジニア・起業</span><span lang="en">Graduate study abroad, global engineering, a tech venture</span><span lang="zh">海外读研、国际化工程师、科技创业</span></dd></div>
       </dl>
     </div>
     <div class="about">
@@ -172,30 +175,37 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
         <p>I keep learning, take on new challenges and create opportunities rather than wait for them. This site records that journey.</p>
         <p class="motto">Don’t wait for the future. Build it.</p>
       </div>
+      <div lang="zh">
+        <p>大家好，我是薛正义，就读于东京理科大学先进工学部材料创成工学科。我的兴趣在于材料科学、半导体技术与人工智能三个领域的交汇处，目标是成为创造下一代技术的工程师。</p>
+        <p>在大学里，我学习数学、物理、化学和材料科学等工程基础，同时自主学习编程、生成式AI、Web应用开发与商业战略。我还参与企业合作项目、利用AI进行内容创作，并独立开发学习辅助服务，努力把知识转化为实际价值。</p>
+        <p>未来我希望到海外研究生院深造，从事半导体与AI硬件的研究开发；也希望兼具技术与商业的理解，创造能够解决社会问题的新产品和服务。</p>
+        <p>我始终相信：不给自己的可能性设限，持续挑战感兴趣的事物。这个网站记录着我的学习与挑战。</p>
+        <p class="motto">不等待未来，亲手创造未来。</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band grey" id="focus">
   <div class="wrap">
-    <h2><span lang="ja">専門分野と技術的関心</span><span lang="en">Fields I work across</span></h2>
+    <h2><span lang="ja">専門分野と技術的関心</span><span lang="en">Fields I work across</span><span lang="zh">专业领域与技术兴趣</span></h2>
     <div class="focus" id="focusGrid"></div>
   </div>
 </section>
 
 <section class="band" id="projects">
   <div class="wrap">
-    <h2><span lang="ja">プロジェクト・活動</span><span lang="en">Projects and activities</span></h2>
+    <h2><span lang="ja">プロジェクト・活動</span><span lang="en">Projects and activities</span><span lang="zh">项目与活动</span></h2>
     <div class="projects" id="projGrid"></div>
   </div>
 </section>
 
 <section class="band grey" id="learning">
   <div class="wrap">
-    <h2><span lang="ja">学習・資格・スキル</span><span lang="en">Learning, credentials and skills</span></h2>
-    <p class="legend"><span><i class="dot d-done"></i><span lang="ja">取得・経験あり</span><span lang="en">Done</span></span><span><i class="dot d-now"></i><span lang="ja">進行中</span><span lang="en">In progress</span></span><span><i class="dot d-goal"></i><span lang="ja">目標・計画</span><span lang="en">Goal or planned</span></span></p>
+    <h2><span lang="ja">学習・資格・スキル</span><span lang="en">Learning, credentials and skills</span><span lang="zh">学习、证书与技能</span></h2>
+    <p class="legend"><span><i class="dot d-done"></i><span lang="ja">取得・経験あり</span><span lang="en">Done</span><span lang="zh">已完成</span></span><span><i class="dot d-now"></i><span lang="ja">進行中</span><span lang="en">In progress</span><span lang="zh">进行中</span></span><span><i class="dot d-goal"></i><span lang="ja">目標・計画</span><span lang="en">Goal or planned</span><span lang="zh">目标／计划</span></span></p>
     <div class="scroll"><table class="stack">
-      <thead><tr><th><span lang="ja">分類</span><span lang="en">Area</span></th><th><span lang="ja">内容</span><span lang="en">Item</span></th><th><span lang="ja">状況</span><span lang="en">Status</span></th></tr></thead>
+      <thead><tr><th><span lang="ja">分類</span><span lang="en">Area</span><span lang="zh">类别</span></th><th><span lang="ja">内容</span><span lang="en">Item</span><span lang="zh">内容</span></th><th><span lang="ja">状況</span><span lang="en">Status</span><span lang="zh">状态</span></th></tr></thead>
       <tbody id="learnRows"></tbody>
     </table></div>
     <div class="strengths" id="strengths"></div>
@@ -204,15 +214,15 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 
 <section class="band" id="journey">
   <div class="wrap">
-    <h2><span lang="ja">これからのロードマップ</span><span lang="en">The road ahead</span></h2>
+    <h2><span lang="ja">これからのロードマップ</span><span lang="en">The road ahead</span><span lang="zh">未来路线图</span></h2>
     <ol class="road" id="road"></ol>
   </div>
 </section>
 
 <section class="band contact" id="contact">
   <div class="wrap">
-    <h2><span lang="ja">一緒に何かつくりませんか。</span><span lang="en">Let’s build something together.</span></h2>
-    <p style="max-width:60ch;margin:0"><span lang="ja">研究・インターン・共同開発のご相談を歓迎しています。</span><span lang="en">Open to research, internship and collaboration opportunities.</span></p>
+    <h2><span lang="ja">一緒に何かつくりませんか。</span><span lang="en">Let’s build something together.</span><span lang="zh">一起创造点什么吧。</span></h2>
+    <p style="max-width:60ch;margin:0"><span lang="ja">研究・インターン・共同開発のご相談を歓迎しています。</span><span lang="en">Open to research, internship and collaboration opportunities.</span><span lang="zh">欢迎研究、实习与合作开发的交流。</span></p>
     <div class="row">
       <a class="btn solid" href="https://github.com/kino334">GitHub ↗</a>
     </div>
@@ -223,7 +233,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 
 <script>
 {
-const T=(ja,en)=>`<span lang="ja">${ja}</span><span lang="en">${en}</span>`;
+const T=(ja,en,zh)=>`<span lang="ja">${ja}</span><span lang="en">${en}</span><span lang="zh">${zh}</span>`;
 const root=document.documentElement;
 
 /* ---- focus areas, each with a small drawn icon ---- */
@@ -235,11 +245,11 @@ const icons={
  biz:'<svg viewBox="0 0 56 56"><rect x="6" y="36" width="10" height="14" fill="currentColor"/><rect x="22" y="26" width="10" height="24" fill="currentColor"/><rect x="38" y="12" width="10" height="38" fill="#ffe600" stroke="currentColor" stroke-width="2"/><path d="M6 30L27 16 37 20 50 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 };
 const focus=[
- ['mat',T('材料科学','Materials science'),T('材料物性・結晶構造・電子物性・機能性材料・マテリアルズインフォマティクス','Material properties, crystal structure, electronic properties, functional materials, materials informatics')],
- ['semi',T('半導体・電子デバイス','Semiconductors'),T('半導体材料・製造プロセス・GPU・AIアクセラレータ・先端パッケージング','Semiconductor materials, fabrication processes, GPUs, AI accelerators, advanced packaging')],
- ['ai',T('人工知能・機械学習','AI and machine learning'),T('生成AI・LLM・深層学習・AIエンジニアリング・AIによる材料探索','Generative AI, LLMs, deep learning, AI engineering, AI-driven materials discovery')],
- ['sw',T('ソフトウェア開発','Software development'),T('Webアプリ・データベース・UI/UX・学習支援システム・AI活用開発','Web apps, databases, UI/UX, learning tools, AI-assisted development')],
- ['biz',T('ビジネス・起業','Business and ventures'),T('新規事業・マーケティング・プロダクト設計・ユーザー獲得戦略','New ventures, marketing, product design, user acquisition')]
+ ['mat',T('材料科学','Materials science','材料科学'),T('材料物性・結晶構造・電子物性・機能性材料・マテリアルズインフォマティクス','Material properties, crystal structure, electronic properties, functional materials, materials informatics','材料物性、晶体结构、电子性质、功能材料、材料信息学')],
+ ['semi',T('半導体・電子デバイス','Semiconductors','半导体与电子器件'),T('半導体材料・製造プロセス・GPU・AIアクセラレータ・先端パッケージング','Semiconductor materials, fabrication processes, GPUs, AI accelerators, advanced packaging','半导体材料、制造工艺、GPU、AI加速器、先进封装')],
+ ['ai',T('人工知能・機械学習','AI and machine learning','人工智能与机器学习'),T('生成AI・LLM・深層学習・AIエンジニアリング・AIによる材料探索','Generative AI, LLMs, deep learning, AI engineering, AI-driven materials discovery','生成式AI、大语言模型、深度学习、AI工程、AI驱动的材料探索')],
+ ['sw',T('ソフトウェア開発','Software development','软件开发'),T('Webアプリ・データベース・UI/UX・学習支援システム・AI活用開発','Web apps, databases, UI/UX, learning tools, AI-assisted development','Web应用、数据库、UI/UX、学习辅助系统、AI辅助开发')],
+ ['biz',T('ビジネス・起業','Business and ventures','商业与创业'),T('新規事業・マーケティング・プロダクト設計・ユーザー獲得戦略','New ventures, marketing, product design, user acquisition','新业务、市场营销、产品设计、用户增长策略')]
 ];
 document.getElementById('focusGrid').innerHTML=focus.map(([k,h,p])=>`<article>${icons[k]}<h3>${h}</h3><p>${p}</p></article>`).join('');
 
@@ -251,45 +261,45 @@ const art={
  cos:'<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="var(--bg)"/><g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M120 40l26 15v30l-26 15-26-15V55z"/><path d="M146 55l26-15 26 15v30l-26 15-26-15"/><path d="M198 85l20 12M94 55l-20-12M172 40V20"/></g><text x="214" y="104" font-size="18" fill="var(--ink)" stroke="none" font-family="Hanken Grotesk">OH</text><rect x="268" y="34" width="56" height="88" rx="10" fill="#ffe600" stroke="var(--ink)" stroke-width="2.5"/><rect x="282" y="16" width="28" height="18" fill="var(--ink)"/></svg>'
 };
 const projects=[
- ['chip','CHIP CAMPUS',[T('開発中','In development'),1],T('個人開発・Webアプリ','Independent · web app'),T('東京理科大学のキャンパスをモチーフにしたオンライン自習室。学習記録・経験値・レベル・時間割・課題管理をゲームのように続けられる。','An online study room modelled on the Tokyo University of Science campus. Study logs, XP, levels, timetable and assignments, kept going like a game.'),['Gamification','Study log','Supabase','UI/UX']],
- ['manga','MOOTOON Studio',[T('参加','Participant'),0],'B-Lab × 木村情報技術',T('AI漫画サービスの新規事業プロジェクト。ユーザー獲得戦略、ターゲット設計、AI漫画の制作に取り組む。','A new-business project for an AI manga service: user acquisition strategy, target design and AI manga production.'),['Business strategy','Generative AI','Content','SNS marketing']],
- ['quest','QUEST LOG',[T('開発中 v1.1','In development v1.1'),1],T('個人開発・PWA','Independent · PWA'),T('66日間のチャレンジで習慣づくりを支える、ホーム画面に入れて使えるアプリ。レベル・実績・ウィークリーボスで続けたくなる設計。','A home-screen app that supports habit building through a 66-day challenge, with levels, achievements and a weekly boss to keep going.'),['Habit science','Gamification','PWA']],
- ['cos','COSMETIC SCIENCE',[T('制作中','In progress'),1],T('自主制作教材','Self-made study material'),T('化粧品科学を体系的に学ぶための教材。皮膚科学・化学・成分の知識を、材料科学の視点で整理する。','Study material for learning cosmetic science systematically, organising skin science, chemistry and ingredients from a materials point of view.'),['Skin science','Chemistry','Ingredients','Education']]
+ ['chip','CHIP CAMPUS',[T('開発中','In development','开发中'),1],T('個人開発・Webアプリ','Independent · web app','个人开发 · Web应用'),T('東京理科大学のキャンパスをモチーフにしたオンライン自習室。学習記録・経験値・レベル・時間割・課題管理をゲームのように続けられる。','An online study room modelled on the Tokyo University of Science campus. Study logs, XP, levels, timetable and assignments, kept going like a game.','以东京理科大学校园为原型的在线自习室。学习记录、经验值、等级、课表与作业管理，像游戏一样坚持下去。'),['Gamification','Study log','Supabase','UI/UX']],
+ ['manga','MOOTOON Studio',[T('参加','Participant','参与'),0],'B-Lab × 木村情報技術',T('AI漫画サービスの新規事業プロジェクト。ユーザー獲得戦略、ターゲット設計、AI漫画の制作に取り組む。','A new-business project for an AI manga service: user acquisition strategy, target design and AI manga production.','AI漫画服务的新业务项目，负责用户获取策略、目标用户设计与AI漫画制作。'),['Business strategy','Generative AI','Content','SNS marketing']],
+ ['quest','QUEST LOG',[T('開発中 v1.1','In development v1.1','开发中 v1.1'),1],T('個人開発・PWA','Independent · PWA','个人开发 · PWA'),T('66日間のチャレンジで習慣づくりを支える、ホーム画面に入れて使えるアプリ。レベル・実績・ウィークリーボスで続けたくなる設計。','A home-screen app that supports habit building through a 66-day challenge, with levels, achievements and a weekly boss to keep going.','通过66天挑战帮助养成习惯、可添加到手机主屏幕的应用。等级、成就与每周Boss让人想坚持下去。'),['Habit science','Gamification','PWA']],
+ ['cos','COSMETIC SCIENCE',[T('制作中','In progress','进行中'),1],T('自主制作教材','Self-made study material','自制教材'),T('化粧品科学を体系的に学ぶための教材。皮膚科学・化学・成分の知識を、材料科学の視点で整理する。','Study material for learning cosmetic science systematically, organising skin science, chemistry and ingredients from a materials point of view.','系统学习化妆品科学的教材，从材料科学的视角整理皮肤科学、化学与成分知识。'),['Skin science','Chemistry','Ingredients','Education']]
 ];
 document.getElementById('projGrid').innerHTML=projects.map(([a,n,[s,on],m,p,ch])=>`<article class="proj"><div class="art">${art[a]}</div><div class="body"><h3>${n}</h3><div class="meta"><span class="st${on?' on':''}">${s}</span><span>${m}</span></div><p>${p}</p><div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`).join('');
 
 /* ---- learning table: d=done, n=in progress, g=goal ---- */
 const learn=[
- [T('大学','University'),T('東京理科大学 材料科学','Materials science, Tokyo University of Science'),'n',T('履修中','Enrolled')],
- [T('AI','AI'),T('東京大学系 AIエンジニアリング基礎講座','AI engineering foundations (University of Tokyo affiliated)'),'n',T('申込済','Registered')],
- [T('AI','AI'),T('東京大学系 AIのための数学基礎講座','Mathematics for AI (University of Tokyo affiliated)'),'n',T('申込済','Registered')],
- [T('化粧品科学','Cosmetic science'),T('日本化粧品検定 3級','Japan Cosmetic Certification, Grade 3'),'d',T('取得済','Certified')],
- [T('Web開発','Web'),T('Webアプリ開発・Supabase','Web apps with Supabase'),'d',T('開発経験あり','Built projects')],
- [T('英語','English'),T('TOEIC 900点','TOEIC 900'),'g',T('目標','Goal')],
- [T('英語','English'),T('英検1級','Eiken Grade 1'),'g',T('目標','Goal')],
- [T('中国語','Chinese'),T('中国語','Mandarin Chinese'),'n',T('学習中','Learning')],
- [T('IT','IT'),T('MOS Excel','MOS Excel'),'g',T('取得計画','Planned')],
- [T('プログラミング','Programming'),T('Python・機械学習','Python and machine learning'),'g',T('学習計画','Planned')]
+ [T('大学','University','大学'),T('東京理科大学 材料科学','Materials science, Tokyo University of Science','东京理科大学 材料科学'),'n',T('履修中','Enrolled','在读')],
+ [T('AI','AI','人工智能'),T('東京大学系 AIエンジニアリング基礎講座','AI engineering foundations (University of Tokyo affiliated)','东京大学相关 AI工程基础讲座'),'n',T('申込済','Registered','已报名')],
+ [T('AI','AI','人工智能'),T('東京大学系 AIのための数学基礎講座','Mathematics for AI (University of Tokyo affiliated)','东京大学相关 AI数学基础讲座'),'n',T('申込済','Registered','已报名')],
+ [T('化粧品科学','Cosmetic science','化妆品科学'),T('日本化粧品検定 3級','Japan Cosmetic Certification, Grade 3','日本化妆品检定 3级'),'d',T('取得済','Certified','已取得')],
+ [T('Web開発','Web','Web开发'),T('Webアプリ開発・Supabase','Web apps with Supabase','Web应用开发 · Supabase'),'d',T('開発経験あり','Built projects','有开发经验')],
+ [T('英語','English','英语'),T('TOEIC 900点','TOEIC 900','TOEIC 900分'),'g',T('目標','Goal','目标')],
+ [T('英語','English','英语'),T('英検1級','Eiken Grade 1','英检1级'),'g',T('目標','Goal','目标')],
+ [T('中国語','Chinese','中文'),T('中国語','Mandarin Chinese','普通话'),'n',T('学習中','Learning','学习')],
+ [T('IT','IT','IT'),T('MOS Excel','MOS Excel','MOS Excel'),'g',T('取得計画','Planned','计划中')],
+ [T('プログラミング','Programming','编程'),T('Python・機械学習','Python and machine learning','Python与机器学习'),'g',T('学習計画','Planned','计划中')]
 ];
 const dl={d:'d-done',n:'d-now',g:'d-goal'};
 document.getElementById('learnRows').innerHTML=learn.map(([a,b,s,t])=>`<tr><td>${a}</td><td>${b}</td><td><i class="dot ${dl[s]}"></i>${t}</td></tr>`).join('');
 
 const strengths=[
- [T('行動力','Initiative'),T('興味を持った分野に、まず飛び込んで挑戦する。','I jump into fields that interest me and try things first.')],
- [T('分野横断力','Cross-disciplinary thinking'),T('材料科学・AI・ビジネスを組み合わせて考える。','I connect materials science, AI and business.')],
- [T('コミュニケーション','Communication'),T('接客やチーム活動で培った対人経験。','People skills from customer service and team activities.')],
- [T('国際志向','Global outlook'),T('日本語・英語・中国語で世界と関わりたい。','Working toward Japanese, English and Chinese.')],
- [T('継続力','Persistence'),T('自転車競技・水泳・応援団で鍛えた粘り強さ。','Built through cycling, swimming and a cheer squad.')],
- [T('創造力','Making things'),T('AI漫画・Webアプリ・教材とアイデアを形にする。','Turning ideas into AI manga, web apps and study material.')]
+ [T('行動力','Initiative','行动力'),T('興味を持った分野に、まず飛び込んで挑戦する。','I jump into fields that interest me and try things first.','对感兴趣的领域，先行动、先挑战。')],
+ [T('分野横断力','Cross-disciplinary thinking','跨领域思维'),T('材料科学・AI・ビジネスを組み合わせて考える。','I connect materials science, AI and business.','将材料科学、人工智能与商业结合起来思考。')],
+ [T('コミュニケーション','Communication','沟通能力'),T('接客やチーム活動で培った対人経験。','People skills from customer service and team activities.','在服务业与团队活动中积累的人际经验。')],
+ [T('国際志向','Global outlook','国际视野'),T('日本語・英語・中国語で世界と関わりたい。','Working toward Japanese, English and Chinese.','希望用日语、英语和中文与世界连接。')],
+ [T('継続力','Persistence','坚持力'),T('自転車競技・水泳・応援団で鍛えた粘り強さ。','Built through cycling, swimming and a cheer squad.','在自行车竞技、游泳和应援团中锻炼出的韧性。')],
+ [T('創造力','Making things','创造力'),T('AI漫画・Webアプリ・教材とアイデアを形にする。','Turning ideas into AI manga, web apps and study material.','把想法变成AI漫画、Web应用和教材。')]
 ];
 document.getElementById('strengths').innerHTML=strengths.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 const road=[
- ['2026–27',T('工学基礎・AI・プログラミング・語学','Engineering basics, AI, programming, languages'),1],
- ['2027–28',T('個人開発・専門技術・インターン','Independent projects, core skills, internships'),0],
- ['2028–30',T('研究活動・研究成果・海外大学院出願','Research, results, applying to graduate schools abroad'),0],
- ['2030–',T('海外大学院で先端技術の研究開発','Graduate research abroad in advanced technology'),0],
- [T('その先','Beyond'),T('グローバルエンジニア・技術系起業','Global engineer and tech founder'),0]
+ ['2026–27',T('工学基礎・AI・プログラミング・語学','Engineering basics, AI, programming, languages','工程基础、人工智能、编程、语言'),1],
+ ['2027–28',T('個人開発・専門技術・インターン','Independent projects, core skills, internships','个人开发、专业技术、实习'),0],
+ ['2028–30',T('研究活動・研究成果・海外大学院出願','Research, results, applying to graduate schools abroad','研究活动与成果、申请海外研究生院'),0],
+ ['2030–',T('海外大学院で先端技術の研究開発','Graduate research abroad in advanced technology','在海外研究生院从事前沿技术研发'),0],
+ [T('その先','Beyond','更远的未来'),T('グローバルエンジニア・技術系起業','Global engineer and tech founder','国际化工程师、科技创业'),0]
 ];
 document.getElementById('road').innerHTML=road.map(([y,p,now])=>`<li class="${now?'now':''}"><time>${y}</time><p>${p}</p></li>`).join('');
 
@@ -335,11 +345,12 @@ const draw=()=>{
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
 
-/* ---- language switch (add a "zh" button + lang="zh" spans to extend) ---- */
-const setLang=l=>{root.dataset.lang=l;root.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('ms-lang',l)}catch(e){}};
+/* ---- language switch: ja / en / zh (to add one: a button + a span per text) ---- */
+const setLang=l=>{root.dataset.lang=l;root.lang=l==='zh'?'zh-Hans':l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('ms-lang',l)}catch(e){}};
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 let saved=null;try{saved=localStorage.getItem('ms-lang')}catch(e){}
-const want=location.hash==='#en'?'en':saved||((navigator.language||'').startsWith('ja')?'ja':'en');
+const nl=(navigator.language||'').toLowerCase();
+const want=['#ja','#en','#zh'].includes(location.hash)?location.hash.slice(1):saved||(nl.startsWith('ja')?'ja':nl.startsWith('zh')?'zh':'en');
 setLang(want);
 }
 </script>
