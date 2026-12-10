@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masayoshi Setsu portfolio</title>
-<meta name="claude:search" content="A trilingual Japanese, English and Chinese personal portfolio site for an engineering student in materials science, semiconductors and AI. Visitors read an introduction, focus areas, projects, learning record and a roadmap, and switch the language. It is black with red accents and a drawn silicon wafer whose dies turn from atom lattices into circuits and neural networks.">
+<meta name="claude:search" content="A trilingual Japanese, English and Chinese personal portfolio site for an engineering student in materials science, semiconductors and AI. Visitors read an introduction, focus areas, projects, learning record and a roadmap, and switch the language. It is soft black with sparing red accents and a drawn silicon wafer whose dies turn from atom lattices into circuits and neural networks.">
 <meta name="description" content="Masayoshi Setsu — materials science, semiconductors and AI. Tokyo University of Science.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -12,10 +12,10 @@
 /* VOICE  personal site for admissions and recruiters: calm, exact, confident
    IDEA   a semiconductor wafer map and cleanroom monograph: from atoms to intelligence
    PICTURE a large drawn wafer whose dies change left to right: crystal lattice, circuit, neural net
-   COLOUR black ground #0b0b0b in every theme, white ink, graphite planes, signal red #e8141e as the one accent
+   COLOUR soft black #121212 in every theme, off-white ink #e8e6e3, raised surfaces get lighter (#1e1e1e, #2a2a2a), red #d7192a for fills only, #ff6b6b if red text is ever needed; 60/30/10
    TYPE   Hanken Grotesk 500 + Noto Sans JP
    LAYOUT name across the top, wafer full width beneath with three stage labels; phone: name, wafer, links */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0b;--ink:#f3f3f1;--mute:#a3a3a0;--plane:#262626;--plane2:#161616;--line:#353535;--y:#e8141e;--yi:#ffffff}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#e8e6e3;--mute:#a7a5a1;--plane2:#1e1e1e;--plane:#2a2a2a;--line:#3a3a3a;--y:#d7192a;--yi:#ffffff;--rt:#ff6b6b}
 :root[data-lang=ja] body [lang]:not([lang=ja]){display:none}
 :root[data-lang=en] body [lang]:not([lang=en]){display:none}
 :root[data-lang=zh] body [lang]:not([lang=zh]){display:none}
@@ -61,30 +61,29 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.025em;margin
 .facts dd{margin:0}
 .grey{background:var(--plane2)}
 .focus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
-.focus article{background:var(--bg);padding:18px 16px 20px;display:flex;flex-direction:column;gap:10px}
+.focus article{background:var(--plane);padding:18px 16px 20px;display:flex;flex-direction:column;gap:10px}
 .focus svg{width:56px;height:56px}
 .focus h3{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.01em}
 .focus p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.proj{border:1px solid var(--ink);display:grid;grid-template-rows:auto 1fr;background:var(--bg)}
-.proj .art{height:150px;border-bottom:1px solid var(--ink);position:relative;overflow:hidden}
+.proj{border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;background:var(--plane2)}
+.proj .art{height:150px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .proj .art svg{position:absolute;inset:0;width:100%;height:100%}
 .proj .body{padding:18px 20px 22px}
 .proj h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em;line-height:1.1}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute)}
-.st{font-size:13px;padding:1px 8px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
+.st{font-size:13px;padding:1px 8px;border:1px solid var(--mute);color:var(--ink);white-space:nowrap}
 .st.on{background:var(--y);color:var(--yi);border-color:var(--y)}
 .proj p{margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:13px;background:var(--plane2);padding:2px 8px}
-.grey .chips span{background:var(--plane)}
+.chips span{font-size:13px;background:var(--plane);padding:2px 8px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:500;color:var(--mute);font-size:14px;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
 td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td:last-child{white-space:nowrap}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;border:1.5px solid var(--ink);vertical-align:0}
-.d-done{background:var(--ink)}.d-now{background:var(--y);border-color:var(--y)}.d-goal{background:transparent}
+.d-done{background:var(--ink)}.d-now{background:linear-gradient(90deg,var(--y) 50%,transparent 50%);border-color:var(--y)}.d-goal{background:transparent;border-style:dashed}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 14px}
 .strengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:48px}
 .strengths h3{margin:0 0 4px;font-size:18px}
