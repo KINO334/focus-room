@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black and red palette study</title>
+<meta name="claude:search" content="A palette study comparing five black and red colour schemes for a personal portfolio site. Each scheme is shown as a live mini hero with measured WCAG contrast ratios, followed by dark-theme colour rules and links to real black and red websites. Looks like a printed colour specimen sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE  a working colour review: exact, short, decision first
+   IDEA   a printer's colour specimen sheet: each scheme is a proof pulled on its own stock
+   PICTURE five live proofs of the portfolio's first screen, each with its measured contrast
+   COLOUR paper white, ink black; the proofs carry all the colour
+   TYPE   Hanken Grotesk + Noto Sans JP
+   LAYOUT verdict on top, proofs in a two-column grid, rules and references below; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f3,#151515);--ink:light-dark(#121212,#ececea);--mute:light-dark(#5d5d5a,#a3a3a0);--line:light-dark(#d4d4d0,#333)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.1 "Hanken Grotesk","Noto Sans JP",sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 20px;letter-spacing:-.01em}
+.lead{max-width:70ch;margin:0;font-size:17px}
+.lead b{background:#e8141e;color:#fff;padding:0 4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proof{border:1px solid var(--line);background:light-dark(#fff,#1c1c1c)}
+.proof.rec{outline:3px solid var(--ink);outline-offset:-3px}
+.head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:14px 18px 10px}
+.head h3{margin:0;font-size:19px}
+.head .badge{font-size:13px;background:var(--ink);color:var(--bg);padding:1px 8px}
+.head p{margin:0;width:100%;font-size:14px;color:var(--mute)}
+.mock{padding:22px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+.mock .nm{font:700 clamp(26px,3vw,34px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+.mock mark{padding:0 6px;font-weight:500}
+.mock p{margin:10px 0 12px;font-size:14px;line-height:1.6}
+.mock .tx{font-size:14px;font-weight:500}
+.mock .bt{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-size:14px;font-weight:500;border:0}
+.mock .surf{padding:12px;display:grid;gap:8px}
+.mock .chip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.mock .chip i{aspect-ratio:1;display:block}
+.mock .row{display:flex;gap:8px;align-items:center;font-size:13px}
+.sw{display:flex;border-top:1px solid var(--line)}
+.sw div{flex:1;padding:8px 10px;font:12px/1.3 ui-monospace,Menlo,monospace;border-right:1px solid var(--line)}
+.sw div:last-child{border-right:0}
+.sw i{display:block;height:22px;margin-bottom:6px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 18px;border-top:1px solid var(--line)}
+td:nth-child(2),td:nth-child(3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:light-dark(#1a7f37,#5cd27a)}.ng{color:light-dark(#c4161c,#ff7a7f);font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px;margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{padding:14px 0;border-top:1px solid var(--line)}
+.rules b{display:block;font-size:17px;margin-bottom:2px}
+.rules span{color:var(--mute);font-size:15px}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.refs a{display:block;padding:14px 16px;border:1px solid var(--line);text-decoration:none;color:inherit;background:light-dark(#fff,#1c1c1c)}
+.refs a b{display:block}
+.refs a span{font-size:14px;color:var(--mute)}
+.refs a:hover,.refs a:focus-visible{border-color:var(--ink);outline:none}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.grid,.rules{grid-template-columns:minmax(0,1fr)}.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mock{grid-template-columns:minmax(0,1fr)}.refs{grid-template-columns:minmax(0,1fr)}td{padding:7px 12px}}
+</style>
+</head>
+<body>
+<section class="band">
+  <div class="wrap">
+    <h1>黒×赤の配色、5案の比較</h1>
+    <p class="lead">おすすめは <b>B ソフトブラック</b>。真っ黒ではなく#121212前後の黒に、少し落とした白の文字、赤は「面と強調だけ」に使う形。目が疲れにくく、赤がいちばん映える。各案の数字は、文字と背景の明るさの差（コントラスト比）を実際に計算したもの。本文は4.5以上、大きい文字は3以上が合格ライン（WCAG AA）。</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid" id="grid"></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>見やすい黒×赤にするための7つのルール</h2>
+    <ul class="rules">
+      <li><b>背景は真っ黒（#000）にしない</b><span>真っ黒に白文字だと文字がにじんで見え（ハレーション）、目が疲れやすい。#121212前後のわずかに明るい黒が定番。</span></li>
+      <li><b>文字は純白より少し落とす</b><span>#FFFFFFは眩しい。#E8E6E3くらいのオフホワイトにすると、長文が読みやすい。</span></li>
+      <li><b>赤は「面」と「強調」だけ</b><span>鮮やかな赤の小さい文字は、黒の上だとチラついて読みにくい。赤は帯・ボタン・マークに使い、文字に使うときは明るめの赤（例 #FF6B6B）にする。</span></li>
+      <li><b>60・30・10の比率</b><span>黒（背景）6割、グレーの面3割、赤は1割以下。赤を増やすほど、どこが大事か分からなくなる。</span></li>
+      <li><b>重なりは影ではなく明るさで表す</b><span>暗い背景では影が見えない。カードなど手前にある面ほど少し明るいグレーにする（#121212→#1E1E1E→#2A2A2A）。</span></li>
+      <li><b>色だけで意味を伝えない</b><span>赤は色覚の違いで暗く見える人が多い色。「進行中」などは色に加えて形（●◐○）や文字でも区別する。</span></li>
+      <li><b>赤＝警告の意味に注意</b><span>赤は「エラー・危険」とも読まれる。フォームのエラー表示を作るときは、テーマの赤と別の見せ方にする。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>参考になる実際のサイト・資料</h2>
+    <div class="refs">
+      <a href="https://fireart.studio/blog/black-and-red-color-web-site-design-inspirations"><b>Fireart：黒×赤サイト集</b><span>lusion.co など黒×赤の実例を約12件まとめたギャラリー</span></a>
+      <a href="https://lusion.co"><b>Lusion</b><span>黒地に赤を一点だけ効かせる3D表現のスタジオサイト</span></a>
+      <a href="https://colorlib.com/wp/black-websites-examples/"><b>Colorlib：黒いサイト例</b><span>個人ポートフォリオを含む黒基調サイトの2026年まとめ</span></a>
+      <a href="https://www.sitebuilderreport.com/inspiration/red-websites"><b>Sitebuilder Report：赤いサイト45選</b><span>赤をメインにした個人・企業サイトの実例</span></a>
+      <a href="https://m2.material.io/design/color/dark-theme"><b>Material Design：ダークテーマ</b><span>#121212、明るさによる階層、彩度を落とした色の考え方</span></a>
+      <a href="https://smashingmagazine.com/2025/04/inclusive-dark-mode-designing-accessible-dark-themes/"><b>Smashing：誰でも読めるダークモード</b><span>コントラスト、純白・純黒を避ける理由、配慮すべき人</span></a>
+    </div>
+    <p class="note">上の5案はポートフォリオ用に作ったサンプルで、実在サイトの配色をそのまま写したものではない。</p>
+  </div>
+</section>
+
+<script>
+{
+const P=[
+ {k:'A',n:'A 現行（ピュアに近い黒×信号赤）',d:'今のサイト。強くて派手。長文だと少し目が疲れる。',bg:'#0b0b0b',sf:'#161616',ink:'#f3f3f1',mute:'#a3a3a0',red:'#e8141e',on:'#ffffff',tx:'#e8141e'},
+ {k:'B',n:'B ソフトブラック',d:'#121212の黒にオフホワイトの文字。赤は面と強調だけ、文字には明るめの赤。',bg:'#121212',sf:'#1e1e1e',ink:'#e8e6e3',mute:'#a7a5a1',red:'#d7192a',on:'#ffffff',tx:'#ff6b6b',rec:1},
+ {k:'C',n:'C 深紅（ワインレッド）',d:'赤みのある黒に深い赤。落ち着いて高級感が出るが、強さは控えめ。',bg:'#120d0e',sf:'#1f1718',ink:'#eee6e4',mute:'#ae9f9c',red:'#9e1b32',on:'#ffffff',tx:'#ff8a96'},
+ {k:'D',n:'D 朱色（和の赤）',d:'少し黄みの赤。日本らしさとエネルギー。海外向けにも個性になる。',bg:'#141312',sf:'#201e1c',ink:'#f1ede6',mute:'#aaa59c',red:'#e2452b',on:'#ffffff',tx:'#ff8a6e'},
+ {k:'E',n:'E 白地×黒×赤（参考）',d:'白い背景に黒文字、赤は差し色。印刷や長文はいちばん読みやすい。',bg:'#ffffff',sf:'#f1f1ef',ink:'#141414',mute:'#5f5f5b',red:'#d0021b',on:'#ffffff',tx:'#c10016'}
+];
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const row=(label,a,b,min)=>{const r=cr(a,b);return `<tr><td>${label}</td><td>${r.toFixed(1)} : 1</td><td class="${r>=min?'ok':'ng'}">${r>=min?'合格':'不足'}（${min}以上）</td></tr>`};
+document.getElementById('grid').innerHTML=P.map(p=>`
+<article class="proof${p.rec?' rec':''}">
+ <div class="head"><h3>${p.n}</h3>${p.rec?'<span class="badge">おすすめ</span>':''}<p>${p.d}</p></div>
+ <div class="mock" style="background:${p.bg};color:${p.ink}">
+  <div>
+   <div class="nm">Masayoshi<br>Setsu.</div>
+   <mark style="background:${p.red};color:${p.on}">From Atoms to Intelligence.</mark>
+   <p style="color:${p.mute}">材料科学・半導体・AI の交差点で、次世代のテクノロジーをつくる。</p>
+   <span class="bt" style="background:${p.red};color:${p.on}">プロジェクトを見る</span>
+  </div>
+  <div class="surf" style="background:${p.sf}">
+   <div class="chip">${Array.from({length:15},(_,i)=>`<i style="background:${i===6||i===12?p.red:p.bg};border:1px solid ${p.mute}"></i>`).join('')}</div>
+   <div class="row"><span style="color:${p.red}">●</span><span>進行中</span></div>
+   <div class="tx" style="color:${p.tx}">強調テキスト（赤文字）</div>
+  </div>
+ </div>
+ <div class="sw">${[['背景',p.bg],['面',p.sf],['文字',p.ink],['赤',p.red],['赤文字',p.tx]].map(([l,c])=>`<div><i style="background:${c}"></i>${l}<br>${c}</div>`).join('')}</div>
+ <table>${row('本文（文字/背景）',p.ink,p.bg,4.5)}${row('サブ文字（グレー/背景）',p.mute,p.bg,4.5)}${row('赤文字（赤文字/背景）',p.tx,p.bg,4.5)}${row('ボタン（白/赤）',p.on,p.red,4.5)}${row('赤の面（赤/背景）',p.red,p.bg,3)}</table>
+</article>`).join('');
+}
+</script>
+</body>
+</html>
