@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masayoshi Setsu portfolio</title>
+<meta name="claude:search" content="A bilingual Japanese and English personal portfolio site for an engineering student in materials science, semiconductors and AI. Visitors read an introduction, focus areas, projects, learning record and a roadmap, and switch the language. It looks like a clean monograph with a drawn silicon wafer whose dies turn from atom lattices into circuits and neural networks.">
+<meta name="description" content="Masayoshi Setsu — materials science, semiconductors and AI. Tokyo University of Science.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE  personal site for admissions and recruiters: calm, exact, confident
+   IDEA   a semiconductor wafer map and cleanroom monograph: from atoms to intelligence
+   PICTURE a large drawn wafer whose dies change left to right: crystal lattice, circuit, neural net
+   COLOUR white, black ink, concrete #d8d8d4 planes, lithography-room yellow #ffe600 as the one accent; night #1a1a19
+   TYPE   Hanken Grotesk 500 + Noto Sans JP
+   LAYOUT name across the top, wafer full width beneath with three stage labels; phone: name, wafer, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#f1f1ee);--mute:light-dark(#5b5b57,#a9a9a3);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#ececea,#232322);--line:light-dark(#c9c9c4,#3a3a37);--y:#ffe600;--yi:#111110}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-lang=ja] body [lang]:not([lang=ja]){display:none}
+:root[data-lang=en] body [lang]:not([lang=en]){display:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hanken Grotesk","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+:root[data-lang=ja] body{font-family:"Noto Sans JP","Hanken Grotesk",system-ui,sans-serif}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.02em;margin-right:auto}
+.logo b{background:var(--y);color:var(--yi);padding:0 4px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--ink)}
+.lang button{font:inherit;font-size:14px;min-width:44px;min-height:36px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hero{padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+h1{font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.035em;margin:0;font-weight:700;font-family:"Hanken Grotesk",sans-serif}
+.kanji{display:block;font-size:clamp(18px,2vw,22px);letter-spacing:0;font-weight:500;color:var(--mute);margin-top:12px;font-family:"Noto Sans JP",sans-serif}
+.tag{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:500;margin:0 0 10px}
+.tag mark{background:var(--y);color:var(--yi);padding:0 6px}
+.lead{margin:0;color:var(--mute);max-width:44ch}
+.fig{position:relative;height:clamp(300px,42vw,500px);margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.stages div{padding:14px 0 0;font-size:15px}
+.stages strong{display:block;font-size:19px;letter-spacing:-.01em}
+.stages span{color:var(--mute)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 28px;text-wrap:balance}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px}
+.about p{margin:0 0 1em;max-width:68ch;font-size:17px}
+.about .motto{font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:500;letter-spacing:-.015em;border-left:6px solid var(--y);padding-left:16px;margin-top:1.4em}
+.facts{margin:0;display:grid;gap:0;align-content:start}
+.facts div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0}
+.grey{background:var(--plane2)}
+.focus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.focus article{background:var(--bg);padding:18px 16px 20px;display:flex;flex-direction:column;gap:10px}
+.focus svg{width:56px;height:56px}
+.focus h3{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.01em}
+.focus p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{border:1px solid var(--ink);display:grid;grid-template-rows:auto 1fr;background:var(--bg)}
+.proj .art{height:150px;border-bottom:1px solid var(--ink);position:relative;overflow:hidden}
+.proj .art svg{position:absolute;inset:0;width:100%;height:100%}
+.proj .body{padding:18px 20px 22px}
+.proj h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.st{font-size:13px;padding:1px 8px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
+.st.on{background:var(--y);color:var(--yi);border-color:var(--y)}
+.proj p{margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;background:var(--plane2);padding:2px 8px}
+.grey .chips span{background:var(--plane)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:14px;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;border:1.5px solid var(--ink);vertical-align:0}
+.d-done{background:var(--ink)}.d-now{background:var(--y);border-color:var(--y)}.d-goal{background:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 14px}
+.strengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:48px}
+.strengths h3{margin:0 0 4px;font-size:18px}
+.strengths p{margin:0;color:var(--mute);font-size:15px}
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.road li{position:relative;padding:22px 16px 0 0}
+.road li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.road li.now::before{background:var(--y);border-color:var(--ink)}
+.road time{display:block;font-weight:700;font-size:18px;white-space:nowrap;font-family:"Hanken Grotesk",sans-serif}
+.road p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.contact{background:var(--y);color:var(--yi)}
+.contact h2{margin-bottom:12px}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--yi);color:var(--yi);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--yi);color:var(--y)}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:calc(1240px + 10vw);margin:0 auto}
+@media(max-width:980px){.focus{grid-template-columns:repeat(2,minmax(0,1fr))}.focus article:last-child{grid-column:1/-1}.road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
+@media(max-width:760px){.hero-top,.split{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.strengths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}.stages strong{font-size:16px}.stages div{font-size:13px}.focus{grid-template-columns:minmax(0,1fr)}.strengths{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink);padding-left:20px}.road li{padding:0 0 18px}.road li::before{left:-29px;top:6px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.facts div{grid-template-columns:6em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scan{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">MS<b>.</b></a>
+    <nav aria-label="Sections">
+      <a href="#about"><span lang="ja">自己紹介</span><span lang="en">About</span></a>
+      <a href="#focus"><span lang="ja">専門分野</span><span lang="en">Focus</span></a>
+      <a href="#projects"><span lang="ja">プロジェクト</span><span lang="en">Projects</span></a>
+      <a href="#learning"><span lang="ja">学習・資格</span><span lang="en">Learning</span></a>
+      <a href="#journey"><span lang="ja">ロードマップ</span><span lang="en">Journey</span></a>
+      <a href="#contact"><span lang="ja">連絡先</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="l-ja" data-l="ja" aria-pressed="true">JP</button>
+      <button id="l-en" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Masayoshi<br>Setsu.<span class="kanji">薛 正義 — 東京理科大学 先進工学部 マテリアル創成工学科</span></h1>
+      <div>
+        <p class="tag"><mark>From Atoms to Intelligence.</mark></p>
+        <p class="lead"><span lang="ja">材料科学・半導体・AI の交差点で、次世代のテクノロジーをつくるエンジニアを目指しています。</span><span lang="en">Exploring the intersection of materials science, semiconductor technology and artificial intelligence.</span></p>
+      </div>
+    </div>
+    <div class="fig" aria-label="A silicon wafer whose dies change from atomic lattices to circuits to neural networks"><svg id="wafer" role="img"></svg></div>
+    <div class="stages">
+      <div><strong>Atoms</strong><span lang="ja">材料・結晶構造</span><span lang="en">Materials and crystals</span></div>
+      <div><strong>Devices</strong><span lang="ja">半導体・回路</span><span lang="en">Semiconductors and circuits</span></div>
+      <div><strong>Intelligence</strong><span lang="ja">AI・ソフトウェア</span><span lang="en">AI and software</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap split">
+    <div>
+      <h2><span lang="ja">未来を待たず、自分の手でつくる。</span><span lang="en">Not waiting for the future. Building it.</span></h2>
+      <dl class="facts">
+        <div><dt><span lang="ja">所属</span><span lang="en">School</span></dt><dd><span lang="ja">東京理科大学 先進工学部<br>マテリアル創成工学科 1年</span><span lang="en">Tokyo University of Science<br>Materials Science and Technology, Year 1</span></dd></div>
+        <div><dt><span lang="ja">拠点</span><span lang="en">Based in</span></dt><dd>Tokyo, Japan</dd></div>
+        <div><dt><span lang="ja">関心</span><span lang="en">Interests</span></dt><dd><span lang="ja">材料科学・半導体・AI・事業開発</span><span lang="en">Materials, semiconductors, AI, ventures</span></dd></div>
+        <div><dt><span lang="ja">言語</span><span lang="en">Languages</span></dt><dd><span lang="ja">日本語・英語・中国語（学習中）</span><span lang="en">Japanese, English, Chinese (learning)</span></dd></div>
+        <div><dt><span lang="ja">目標</span><span lang="en">Aiming for</span></dt><dd><span lang="ja">海外大学院・グローバルエンジニア・起業</span><span lang="en">Graduate study abroad, global engineering, a tech venture</span></dd></div>
+      </dl>
+    </div>
+    <div class="about">
+      <div lang="ja">
+        <p>東京理科大学 先進工学部 マテリアル創成工学科の薛 正義です。材料科学・半導体・人工知能（AI）という3つの領域を横断し、次世代のテクノロジーを生み出すエンジニアを目指しています。</p>
+        <p>大学では数学・物理学・化学・材料科学といった工学の基礎を学びながら、プログラミング、生成AI、Webアプリケーション開発、ビジネス戦略についても自主的に学んでいます。企業連携プロジェクトへの参加、AIを活用したコンテンツ制作、学習支援サービスの個人開発など、知識を実際の価値に変える活動にも取り組んでいます。</p>
+        <p>将来は海外大学院に進学し、半導体やAIハードウェアの研究開発に携わりたいと考えています。技術とビジネスの両方を理解し、社会課題を解決する新しい製品やサービスを生み出すことも目標です。</p>
+        <p>大切にしているのは、可能性を自分で限定せず、興味を持ったことに挑戦し続けること。このサイトに、そのための学びと挑戦を記録していきます。</p>
+        <p class="motto">未来を待つのではなく、自らの手で未来を創る。</p>
+      </div>
+      <div lang="en">
+        <p>Hi, I’m Masayoshi Setsu, an undergraduate in Materials Science and Technology at Tokyo University of Science. My interests lie at the intersection of materials science, semiconductor technology and artificial intelligence, and I want to help build the next generation of technology.</p>
+        <p>Alongside mathematics, physics, chemistry and materials science, I study programming, generative AI, web development and business strategy on my own. I take part in industry-linked projects, AI-powered content creation and independent software development, turning knowledge into things people can use.</p>
+        <p>My long-term goal is graduate study abroad and research in semiconductors and AI hardware. I also want to understand both technology and business well enough to start products that address real-world problems.</p>
+        <p>I keep learning, take on new challenges and create opportunities rather than wait for them. This site records that journey.</p>
+        <p class="motto">Don’t wait for the future. Build it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band grey" id="focus">
+  <div class="wrap">
+    <h2><span lang="ja">専門分野と技術的関心</span><span lang="en">Fields I work across</span></h2>
+    <div class="focus" id="focusGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2><span lang="ja">プロジェクト・活動</span><span lang="en">Projects and activities</span></h2>
+    <div class="projects" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="band grey" id="learning">
+  <div class="wrap">
+    <h2><span lang="ja">学習・資格・スキル</span><span lang="en">Learning, credentials and skills</span></h2>
+    <p class="legend"><span><i class="dot d-done"></i><span lang="ja">取得・経験あり</span><span lang="en">Done</span></span><span><i class="dot d-now"></i><span lang="ja">進行中</span><span lang="en">In progress</span></span><span><i class="dot d-goal"></i><span lang="ja">目標・計画</span><span lang="en">Goal or planned</span></span></p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th><span lang="ja">分類</span><span lang="en">Area</span></th><th><span lang="ja">内容</span><span lang="en">Item</span></th><th><span lang="ja">状況</span><span lang="en">Status</span></th></tr></thead>
+      <tbody id="learnRows"></tbody>
+    </table></div>
+    <div class="strengths" id="strengths"></div>
+  </div>
+</section>
+
+<section class="band" id="journey">
+  <div class="wrap">
+    <h2><span lang="ja">これからのロードマップ</span><span lang="en">The road ahead</span></h2>
+    <ol class="road" id="road"></ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2><span lang="ja">一緒に何かつくりませんか。</span><span lang="en">Let’s build something together.</span></h2>
+    <p style="max-width:60ch;margin:0"><span lang="ja">研究・インターン・共同開発のご相談を歓迎しています。</span><span lang="en">Open to research, internship and collaboration opportunities.</span></p>
+    <div class="row">
+      <a class="btn solid" href="https://github.com/kino334">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 Masayoshi Setsu</span><span>Tokyo, Japan</span></footer>
+
+<script>
+{
+const T=(ja,en)=>`<span lang="ja">${ja}</span><span lang="en">${en}</span>`;
+const root=document.documentElement;
+
+/* ---- focus areas, each with a small drawn icon ---- */
+const icons={
+ mat:'<svg viewBox="0 0 56 56">'+[0,1,2].map(i=>[0,1,2].map(j=>`<circle cx="${10+i*18}" cy="${10+j*18}" r="5" fill="currentColor"/>`).join('')).join('')+'<circle cx="19" cy="19" r="4" fill="#ffe600" stroke="currentColor"/><circle cx="37" cy="37" r="4" fill="#ffe600" stroke="currentColor"/></svg>',
+ semi:'<svg viewBox="0 0 56 56"><rect x="14" y="14" width="28" height="28" fill="#ffe600" stroke="currentColor" stroke-width="2"/>'+[0,1,2,3].map(i=>`<path d="M${19+i*6} 6v8M${19+i*6} 42v8M6 ${19+i*6}h8M42 ${19+i*6}h8" stroke="currentColor" stroke-width="2"/>`).join('')+'</svg>',
+ ai:'<svg viewBox="0 0 56 56" stroke="currentColor" stroke-width="1.5">'+[12,28,44].map(a=>[16,40].map(b=>`<path d="M8 ${a}L28 ${b}M28 ${b}L48 28"/>`).join('')).join('')+[12,28,44].map(a=>`<circle cx="8" cy="${a}" r="4" fill="var(--bg)"/>`).join('')+'<circle cx="28" cy="16" r="4" fill="var(--bg)"/><circle cx="28" cy="40" r="4" fill="var(--bg)"/><circle cx="48" cy="28" r="5" fill="#ffe600"/></svg>',
+ sw:'<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="48" height="36"/><path d="M4 18h48"/><path d="M14 28l-5 5 5 5M42 28l5 5-5 5" /><path d="M31 26l-6 16" stroke="#e0c800"/></svg>',
+ biz:'<svg viewBox="0 0 56 56"><rect x="6" y="36" width="10" height="14" fill="currentColor"/><rect x="22" y="26" width="10" height="24" fill="currentColor"/><rect x="38" y="12" width="10" height="38" fill="#ffe600" stroke="currentColor" stroke-width="2"/><path d="M6 30L27 16 37 20 50 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+};
+const focus=[
+ ['mat',T('材料科学','Materials science'),T('材料物性・結晶構造・電子物性・機能性材料・マテリアルズインフォマティクス','Material properties, crystal structure, electronic properties, functional materials, materials informatics')],
+ ['semi',T('半導体・電子デバイス','Semiconductors'),T('半導体材料・製造プロセス・GPU・AIアクセラレータ・先端パッケージング','Semiconductor materials, fabrication processes, GPUs, AI accelerators, advanced packaging')],
+ ['ai',T('人工知能・機械学習','AI and machine learning'),T('生成AI・LLM・深層学習・AIエンジニアリング・AIによる材料探索','Generative AI, LLMs, deep learning, AI engineering, AI-driven materials discovery')],
+ ['sw',T('ソフトウェア開発','Software development'),T('Webアプリ・データベース・UI/UX・学習支援システム・AI活用開発','Web apps, databases, UI/UX, learning tools, AI-assisted development')],
+ ['biz',T('ビジネス・起業','Business and ventures'),T('新規事業・マーケティング・プロダクト設計・ユーザー獲得戦略','New ventures, marketing, product design, user acquisition')]
+];
+document.getElementById('focusGrid').innerHTML=focus.map(([k,h,p])=>`<article>${icons[k]}<h3>${h}</h3><p>${p}</p></article>`).join('');
+
+/* ---- projects ---- */
+const art={
+ chip:'<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="var(--plane)"/>'+Array.from({length:8},(_,i)=>Array.from({length:3},(_,j)=>`<rect x="${20+i*46}" y="${18+j*42}" width="36" height="30" fill="${(i*3+j)%5===2?'#ffe600':'var(--bg)'}" stroke="var(--ink)"/>`).join('')).join('')+'</svg>',
+ manga:'<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="var(--bg)"/><g stroke="var(--ink)" stroke-width="3" fill="var(--plane2)"><path d="M14 12H180L168 82H14Z"/><path d="M190 12H386V82H178Z" fill="#ffe600"/><path d="M14 92H250V138H14Z"/><path d="M260 92H386V138H260Z"/></g><ellipse cx="282" cy="46" rx="44" ry="22" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M262 64l-10 14 22-10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/></svg>',
+ quest:'<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="var(--plane)"/>'+Array.from({length:66},(_,n)=>{const c=n%22,r=Math.floor(n/22);return `<rect x="${18+c*17}" y="${30+r*32}" width="13" height="24" fill="${n<41?'var(--ink)':n===41?'#ffe600':'var(--bg)'}"/>`}).join('')+'</svg>',
+ cos:'<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="var(--bg)"/><g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M120 40l26 15v30l-26 15-26-15V55z"/><path d="M146 55l26-15 26 15v30l-26 15-26-15"/><path d="M198 85l20 12M94 55l-20-12M172 40V20"/></g><text x="214" y="104" font-size="18" fill="var(--ink)" stroke="none" font-family="Hanken Grotesk">OH</text><rect x="268" y="34" width="56" height="88" rx="10" fill="#ffe600" stroke="var(--ink)" stroke-width="2.5"/><rect x="282" y="16" width="28" height="18" fill="var(--ink)"/></svg>'
+};
+const projects=[
+ ['chip','CHIP CAMPUS',[T('開発中','In development'),1],T('個人開発・Webアプリ','Independent · web app'),T('東京理科大学のキャンパスをモチーフにしたオンライン自習室。学習記録・経験値・レベル・時間割・課題管理をゲームのように続けられる。','An online study room modelled on the Tokyo University of Science campus. Study logs, XP, levels, timetable and assignments, kept going like a game.'),['Gamification','Study log','Supabase','UI/UX']],
+ ['manga','MOOTOON Studio',[T('参加','Participant'),0],'B-Lab × 木村情報技術',T('AI漫画サービスの新規事業プロジェクト。ユーザー獲得戦略、ターゲット設計、AI漫画の制作に取り組む。','A new-business project for an AI manga service: user acquisition strategy, target design and AI manga production.'),['Business strategy','Generative AI','Content','SNS marketing']],
+ ['quest','QUEST LOG',[T('開発中 v1.1','In development v1.1'),1],T('個人開発・PWA','Independent · PWA'),T('66日間のチャレンジで習慣づくりを支える、ホーム画面に入れて使えるアプリ。レベル・実績・ウィークリーボスで続けたくなる設計。','A home-screen app that supports habit building through a 66-day challenge, with levels, achievements and a weekly boss to keep going.'),['Habit science','Gamification','PWA']],
+ ['cos','COSMETIC SCIENCE',[T('制作中','In progress'),1],T('自主制作教材','Self-made study material'),T('化粧品科学を体系的に学ぶための教材。皮膚科学・化学・成分の知識を、材料科学の視点で整理する。','Study material for learning cosmetic science systematically, organising skin science, chemistry and ingredients from a materials point of view.'),['Skin science','Chemistry','Ingredients','Education']]
+];
+document.getElementById('projGrid').innerHTML=projects.map(([a,n,[s,on],m,p,ch])=>`<article class="proj"><div class="art">${art[a]}</div><div class="body"><h3>${n}</h3><div class="meta"><span class="st${on?' on':''}">${s}</span><span>${m}</span></div><p>${p}</p><div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`).join('');
+
+/* ---- learning table: d=done, n=in progress, g=goal ---- */
+const learn=[
+ [T('大学','University'),T('東京理科大学 材料科学','Materials science, Tokyo University of Science'),'n',T('履修中','Enrolled')],
+ [T('AI','AI'),T('東京大学系 AIエンジニアリング基礎講座','AI engineering foundations (University of Tokyo affiliated)'),'n',T('申込済','Registered')],
+ [T('AI','AI'),T('東京大学系 AIのための数学基礎講座','Mathematics for AI (University of Tokyo affiliated)'),'n',T('申込済','Registered')],
+ [T('化粧品科学','Cosmetic science'),T('日本化粧品検定 3級','Japan Cosmetic Certification, Grade 3'),'d',T('取得済','Certified')],
+ [T('Web開発','Web'),T('Webアプリ開発・Supabase','Web apps with Supabase'),'d',T('開発経験あり','Built projects')],
+ [T('英語','English'),T('TOEIC 900点','TOEIC 900'),'g',T('目標','Goal')],
+ [T('英語','English'),T('英検1級','Eiken Grade 1'),'g',T('目標','Goal')],
+ [T('中国語','Chinese'),T('中国語','Mandarin Chinese'),'n',T('学習中','Learning')],
+ [T('IT','IT'),T('MOS Excel','MOS Excel'),'g',T('取得計画','Planned')],
+ [T('プログラミング','Programming'),T('Python・機械学習','Python and machine learning'),'g',T('学習計画','Planned')]
+];
+const dl={d:'d-done',n:'d-now',g:'d-goal'};
+document.getElementById('learnRows').innerHTML=learn.map(([a,b,s,t])=>`<tr><td>${a}</td><td>${b}</td><td><i class="dot ${dl[s]}"></i>${t}</td></tr>`).join('');
+
+const strengths=[
+ [T('行動力','Initiative'),T('興味を持った分野に、まず飛び込んで挑戦する。','I jump into fields that interest me and try things first.')],
+ [T('分野横断力','Cross-disciplinary thinking'),T('材料科学・AI・ビジネスを組み合わせて考える。','I connect materials science, AI and business.')],
+ [T('コミュニケーション','Communication'),T('接客やチーム活動で培った対人経験。','People skills from customer service and team activities.')],
+ [T('国際志向','Global outlook'),T('日本語・英語・中国語で世界と関わりたい。','Working toward Japanese, English and Chinese.')],
+ [T('継続力','Persistence'),T('自転車競技・水泳・応援団で鍛えた粘り強さ。','Built through cycling, swimming and a cheer squad.')],
+ [T('創造力','Making things'),T('AI漫画・Webアプリ・教材とアイデアを形にする。','Turning ideas into AI manga, web apps and study material.')]
+];
+document.getElementById('strengths').innerHTML=strengths.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const road=[
+ ['2026–27',T('工学基礎・AI・プログラミング・語学','Engineering basics, AI, programming, languages'),1],
+ ['2027–28',T('個人開発・専門技術・インターン','Independent projects, core skills, internships'),0],
+ ['2028–30',T('研究活動・研究成果・海外大学院出願','Research, results, applying to graduate schools abroad'),0],
+ ['2030–',T('海外大学院で先端技術の研究開発','Graduate research abroad in advanced technology'),0],
+ [T('その先','Beyond'),T('グローバルエンジニア・技術系起業','Global engineer and tech founder'),0]
+];
+document.getElementById('road').innerHTML=road.map(([y,p,now])=>`<li class="${now?'now':''}"><time>${y}</time><p>${p}</p></li>`).join('');
+
+/* ---- hero wafer: dies change from lattice (left) to circuit (middle) to neural net (right) ---- */
+const s=document.getElementById('wafer');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  seed=7;
+  const R=Math.min(H*.47,W*.62),cx=W/2,cy=H*.52;
+  const d=Math.max(26,Math.min(52,R/6.2)),g=3;
+  const cols=Math.ceil(W/d)+1,rows=Math.ceil(H/d)+1;
+  let dies='',hot=[];
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+    const x=cx-R+((i*d)%(2*R+d))-0,y=cy-R+j*d;
+    const X=(W-cols*d)/2+i*d,Y=(H-rows*d)/2+j*d;
+    const mx=X+d/2,my=Y+d/2;
+    if(Math.hypot(mx-cx,my-cy)>R-d*.72)continue;
+    const t=(mx-(cx-R))/(2*R);
+    const in_=d-g*2,x0=X+g,y0=Y+g;
+    let c=`<rect x="${x0}" y="${y0}" width="${in_}" height="${in_}" fill="var(--bg)" stroke="var(--ink)" stroke-width=".8"/>`;
+    if(t<.36){
+      const n=3,st=in_/(n+1);
+      for(let a=1;a<=n;a++)for(let b=1;b<=n;b++)c+=`<circle cx="${x0+a*st}" cy="${y0+b*st}" r="${st*.22}" fill="var(--ink)"/>`;
+      if(rnd()<.18)c+=`<circle cx="${x0+in_/2}" cy="${y0+in_/2}" r="${st*.3}" fill="#ffe600" stroke="var(--ink)" stroke-width=".8"/>`;
+    }else if(t<.66){
+      let p='';const k=4;
+      for(let a=0;a<k;a++){const yy=y0+in_*(a+.5)/k,xs=x0+in_*rnd()*.4,xe=x0+in_*(.6+rnd()*.4),xm=xs+(xe-xs)*rnd();p+=`M${x0+3} ${yy}H${xm}V${yy+(rnd()<.5?-1:1)*in_/k*.5}H${xe}`}
+      c+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="1"/><rect x="${x0+in_*.3}" y="${y0+in_*.3}" width="${in_*.4}" height="${in_*.4}" fill="var(--plane)" stroke="var(--ink)" stroke-width=".8"/>`;
+    }else{
+      const L=[[.2,[.25,.5,.75]],[.5,[.33,.67]],[.8,[.5]]];let p='',nd='';
+      L.forEach(([lx,ys],li)=>ys.forEach(ly=>{nd+=`<circle cx="${x0+lx*in_}" cy="${y0+ly*in_}" r="${in_*.07}" fill="${li===2?'#ffe600':'var(--bg)'}" stroke="var(--ink)" stroke-width=".9"/>`;if(li<2)L[li+1][1].forEach(ny=>p+=`M${x0+lx*in_} ${y0+ly*in_}L${x0+L[li+1][0]*in_} ${y0+ny*in_}`)}));
+      c+=`<path d="${p}" stroke="var(--mute)" stroke-width=".7"/>`+nd;
+    }
+    dies+=c;hot.push([x0,y0,in_]);
+  }
+  const notch=`M${cx-R*.09} ${cy+R*.996}A${R} ${R} 0 1 1 ${cx+R*.09} ${cy+R*.996}Z`;
+  s.innerHTML=`<defs><clipPath id="wc"><path d="${notch}"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--plane2)"/><stop offset="1" stop-color="var(--plane)"/></linearGradient></defs>
+  <ellipse cx="${cx+R*.05}" cy="${cy+R*1.02}" rx="${R*.95}" ry="${R*.06}" fill="var(--plane)" opacity=".7"/>
+  <path d="${notch}" fill="url(#wg)" stroke="var(--ink)" stroke-width="1.5"/>
+  <g clip-path="url(#wc)">${dies}<rect class="scan" x="${cx-R}" y="${cy-R}" width="${d*1.2}" height="${2*R}" fill="#ffe600" opacity=".28"><animate attributeName="x" from="${cx-R-d*2}" to="${cx+R}" dur="9s" repeatCount="indefinite"/></rect></g>
+  <path d="${notch}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* ---- language switch (add a "zh" button + lang="zh" spans to extend) ---- */
+const setLang=l=>{root.dataset.lang=l;root.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('ms-lang',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem('ms-lang')}catch(e){}
+const want=location.hash==='#en'?'en':saved||((navigator.language||'').startsWith('ja')?'ja':'en');
+setLang(want);
+}
+</script>
+</body>
+</html>
